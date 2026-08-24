@@ -1,0 +1,72 @@
+[project]
+name = "langchain-scrubkit"
+version = "0.1.0"
+description = "LangChain middleware that cleans tool outputs: fixes broken encoding, HTML and invisible characters before your agent ever reads them."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "AI Data Tools", email = "aidatatools@proton.me" }]
+keywords = [
+    "langchain", "langchain-middleware", "agent", "agents", "tools",
+    "data-cleaning", "clean-tool-output", "encoding", "mojibake", "unicode",
+    "html", "web-scraping", "scraping", "llm", "deterministic",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    # No license classifier: PEP 639 superseded it with the SPDX `license`
+    # expression above, and setuptools rejects the pair.
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Text Processing :: General",
+    "Typing :: Typed",
+]
+
+# Two, and only two.
+#
+# `langchain` (not langchain-core): the middleware API lives in
+# langchain.agents.middleware. The >=1.0 floor is not a guess -- the
+# wrap_tool_call hook, its signature, ToolCallRequest's fields and the
+# `middleware=` parameter of create_agent were checked against an installed
+# 1.0.0 and an installed 1.3.16 and are identical in both.
+#
+# `scrubkit` itself has zero dependencies, so in a project that already has
+# LangChain this package adds exactly one new line to the lockfile.
+dependencies = [
+    "langchain>=1.0",
+    "scrubkit>=0.1.0",
+]
+
+[project.optional-dependencies]
+# pytest alone. The async hooks are driven with asyncio.run inside ordinary
+# sync tests, so the suite needs no plugin and no mode configuration -- it
+# has to pass from the installed package, where this file's pytest settings
+# are not read at all.
+test = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/aidatatools-dev/langchain-scrubkit"
+Source = "https://github.com/aidatatools-dev/langchain-scrubkit"
+Issues = "https://github.com/aidatatools-dev/langchain-scrubkit/issues"
+Changelog = "https://github.com/aidatatools-dev/langchain-scrubkit/blob/main/CHANGELOG.md"
+"Cleaning engine" = "https://pypi.org/project/scrubkit/"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+langchain_scrubkit = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["src/langchain_scrubkit/tests"]
